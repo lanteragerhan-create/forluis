@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>luis</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ffd6e8, #ff9acb, #ffcbe5);
+  font-family: "Poppins", sans-serif;
+  color: #4a244d;
+  overflow: hidden;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.55);
+  padding: 40px;
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(255, 120, 170, 0.25);
+  max-width: 430px;
+  text-align: center;
+  animation: fadeIn 1.4s ease;
+}
+
+.visitor {
+  margin-bottom: 14px;
+  opacity: 0.65;
+  transform: scale(0.9);
+}
+
+h1 {
+  font-family: "Quicksand", sans-serif;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) scale(1); opacity: 0.8; }
+  to { transform: translateY(-120vh) scale(1.4); opacity: 0; }
+}
+
+@media (max-width: 500px) {
+  .card {
+    max-width: 90%;
+    padding: 28px;
+  }
+  h1 { font-size: 26px; }
+  p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+
+  <h1>Happy Birthday louisyaaa🎈🎀💐</h1>
+
+  <p>
+    Semoga tahun ini membawa banyak tawa, kejutan menyenangkan,<br>
+    dan kedewasaan yang datang pelan–pelan aja.<br><br>
+    Tetap jadi versi terbaik kamu yaa — manis, cantik, lucu, gemash,
+    dan selalu bikin dunia jadi lebih hangat.
+  </p>
+
+</div>
+
+<script>
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function spawnHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💗";
+  heart.style.left = random(0, 100) + "vw";
+  heart.style.animationDuration = random(4, 8) + "s";
+  heart.style.fontSize = random(18, 32) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(spawnHeart, 700);
+
+// Popup lucu
+const messages = [
+  "🎉 hbd pwetttyyy",
+  "💞 luis cantik!!",
+  "cutie pie🍓🍣",
+  "😼 luis imut amatttt",
+  "🌸 SEMANGATT",
+  "✨ panjang umur sehat selalu"
+];
+
+document.addEventListener("click", e => {
+  const pop = document.createElement("div");
+  pop.textContent = messages[Math.floor(Math.random() * messages.length)];
+  pop.style.position = "absolute";
+  pop.style.left = e.clientX + "px";
+  pop.style.top = e.clientY + "px";
+  pop.style.padding = "8px 14px";
+  pop.style.background = "#ffffffcc";
+  pop.style.borderRadius = "14px";
+  pop.style.fontSize = "14px";
+  pop.style.color = "#d14a81";
+  pop.style.backdropFilter = "blur(6px)";
+  pop.style.boxShadow = "0 4px 12px rgba(255,120,170,0.25)";
+  document.body.appendChild(pop);
+  setTimeout(() => pop.remove(), 1200);
+});
+
+// autoplay music
+const bgm = document.getElementById("bgm");
+window.addEventListener("load", () => {
+  bgm.play().catch(() => {
+    document.addEventListener("click", () => bgm.play(), { once: true });
+  });
+});
+</script>
+
+</body>
+</html>
+
